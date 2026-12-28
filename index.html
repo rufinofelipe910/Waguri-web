@@ -1,217 +1,1155 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>✿ Waguri Bot — Tu bot de WhatsApp favorito</title>
-  <meta name="description" content="Waguri Bot — IA, descargas, RPG, anime y más desde WhatsApp"/>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="CSS/main.css"/>
-  <link rel="stylesheet" href="CSS/hero.css"/>
-  <link rel="stylesheet" href="CSS/components.css"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Waguri Community | Comunidad oficial</title>
+
+    <meta name="description"
+        content="Comunidad oficial de Waguri Bot. Eventos, novedades, equipo, asistencia e inteligencia artificial.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        :root {
+            --bg: #090b14;
+            --panel: #101421;
+            --panel2: #151b2b;
+            --line: #252d40;
+
+            --text: #edf1fb;
+            --muted: #929bb1;
+
+            --purple: #9b7bff;
+            --purple-dark: #7654e8;
+
+            --green: #36d399;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #0d101b;
+            border-right: 1px solid var(--line);
+            padding: 28px 18px;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px;
+            margin-bottom: 42px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #a88aff, #6845dc);
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 5px 25px #8058ff44;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .brand-subtitle {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        .nav-label {
+            color: #626d85;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 13px;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 9px;
+            transition: .2s;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #9b7bff18;
+            color: var(--purple);
+        }
+
+        .nav-icon {
+            width: 19px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .admin-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px;
+            color: var(--muted);
+            font-size: 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .admin-link:hover {
+            color: var(--purple);
+            border-color: var(--purple);
+        }
+        /* MAIN */
+
+        .main {
+            width: calc(100% - 250px);
+            margin-left: 250px;
+            padding: 30px 42px;
+            max-width: 1700px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 35px;
+        }
+
+        .breadcrumb {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .breadcrumb span {
+            color: var(--text);
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 12px;
+            color: var(--green);
+            background: #36d39912;
+            border: 1px solid #36d39930;
+            padding: 9px 13px;
+            border-radius: 30px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 10px var(--green);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 20%, #8c63ff35, transparent 35%),
+                linear-gradient(120deg, #17152b, #101421 65%);
+            border: 1px solid #35304f;
+            border-radius: 18px;
+            padding: 48px;
+            margin-bottom: 27px;
+        }
+
+        .hero::after {
+            content: "W";
+            position: absolute;
+            right: 65px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 190px;
+            font-weight: 800;
+            color: #ffffff08;
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #c4b5fd;
+            background: #9b7bff19;
+            border: 1px solid #9b7bff35;
+            border-radius: 30px;
+            padding: 7px 12px;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 4vw, 43px);
+            letter-spacing: -2px;
+            line-height: 1.2;
+            max-width: 600px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 span {
+            color: var(--purple);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 510px;
+            margin-bottom: 25px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 17px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .btn-primary {
+            background: var(--purple);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--purple-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #ffffff0b;
+            border: 1px solid var(--line);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--purple);
+        }
+
+        /* SECTION */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 34px 0 17px;
+        }
+
+        .section-heading h2 {
+            font-size: 17px;
+            letter-spacing: -.5px;
+        }
+
+        .section-heading a {
+            color: var(--purple);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 20px;
+            transition: .2s;
+        }
+
+        .card:hover {
+            border-color: #7055bd;
+            transform: translateY(-3px);
+        }
+
+        .card-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #9b7bff17;
+            color: var(--purple);
+            font-size: 17px;
+            margin-bottom: 17px;
+        }
+
+        .card h3 {
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 17px;
+        }
+
+        .card-link {
+            color: var(--purple);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* BOTTOM GRID */
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 17px;
+            margin-top: 30px;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            padding: 21px;
+        }
+
+        .panel-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 19px;
+        }
+
+        .empty-state {
+            padding: 28px 10px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty-state .empty-icon {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .ai-panel {
+            background:
+                radial-gradient(circle at 100% 0%, #9b7bff24, transparent 55%),
+                var(--panel);
+            border-color: #45376c;
+        }
+
+        .ai-panel .ai-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: #9b7bff25;
+            color: #c4b5fd;
+            border-radius: 12px;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .ai-panel h3 {
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .ai-panel p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 17px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--line);
+            margin-top: 40px;
+            padding: 22px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #68738b;
+            font-size: 10px;
+        }
+        /* RESPONSIVE */
+
+        @media (max-width: 1200px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main {
+                width: calc(100% - 210px);
+                margin-left: 210px;
+                padding: 25px 20px;
+            }
+
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 35px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 0;
+                overflow: hidden;
+                padding: 0;
+                border: none;
+            }
+
+            .main {
+                width: 100%;
+                margin-left: 0;
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                margin-bottom: 23px;
+            }
+
+            .hero {
+                padding: 27px 21px;
+            }
+
+            .hero::after {
+                right: 10px;
+                font-size: 120px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+                letter-spacing: -1px;
+            }
+
+            .hero p {
+                font-size: 12px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                margin-top: 27px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .status {
+                font-size: 10px;
+                padding: 7px 10px;
+            }
+        }
+
+        /* SCROLLBAR */
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--background);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #343047;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--purple);
+        }
+
+        /* SELECTION */
+
+        ::selection {
+            background: #9b7bff55;
+            color: white;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero,
+        .card,
+        .panel {
+            animation: fadeIn .5s ease both;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: .08s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: .16s;
+        }
+
+        /* ACCESSIBILITY */
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--purple);
+            outline-offset: 4px;
+        }
+
+    </style>
 </head>
+
 <body>
 
-  <!-- PÉTALOS DE SAKURA -->
-  <div class="petals" id="petals"></div>
+    <!-- SIDEBAR -->
 
-  <!-- NAV -->
-  <nav id="navbar">
-    <a class="nav-logo" href="#">✿ Waguri Bot</a>
-    <ul class="nav-links">
-      <li><a href="#features">Funciones</a></li>
-      <li><a href="#commands">Comandos</a></li>
-      <li><a href="#preview">Preview</a></li>
-    </ul>
-    <a class="nav-cta" href="https://chat.whatsapp.com/EDPJdZ4Hl3sF8bDr1rBEbE" target="_blank">Usar bot 🌸</a>
-    <button class="nav-hamburger" id="hamburger">☰</button>
-  </nav>
+    <aside class="sidebar">
 
-  <!-- MOBILE MENU -->
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#features">Funciones</a>
-    <a href="#commands">Comandos</a>
-    <a href="#preview">Preview</a>
-    <a href="https://wa.me/TUNUMERO" target="_blank">Usar bot 🌸</a>
-  </div>
+        <div class="logo-container">
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-slider" id="heroSlider">
-      <!-- Las imágenes se insertan desde slider.js -->
-    </div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <p class="hero-eyebrow">✿ El bot de WhatsApp más completo ✿</p>
-      <h1 class="hero-title">
-        <span class="pink">Waguri</span> Bot
-        <br/>
-        <small>✿°• tu asistente favorito •°✿</small>
-      </h1>
-      <p class="hero-sub">
-        IA, descargas, RPG, anime y mucho más — todo desde tu WhatsApp, sin instalar nada. Solo escribe y disfruta~
-      </p>
-      <div class="hero-btns">
-        <a class="btn-primary" href="https://wa.me/TUNUMERO" target="_blank">🌸 Usar ahora</a>
-        <a class="btn-ghost" href="#commands">Ver comandos</a>
-      </div>
-    </div>
-    <!-- Dots del slider -->
-    <div class="slider-dots" id="sliderDots"></div>
-  </section>
+            <div class="logo-icon">
+                W
+            </div>
 
-  <!-- STATS -->
-  <section class="stats-section">
-    <div class="stats-grid">
-      <div class="stat-card reveal">
-        <span class="stat-icon">🧩</span>
-        <div>
-          <span class="stat-num" data-count="90">0</span><span class="stat-plus">+</span>
-          <p class="stat-label">Comandos</p>
-        </div>
-      </div>
-      <div class="stat-card reveal">
-        <span class="stat-icon">💖</span>
-        <div>
-          <span class="stat-num" data-count="8">0</span>
-          <p class="stat-label">Categorías</p>
-        </div>
-      </div>
-      <div class="stat-card reveal">
-        <span class="stat-icon">🤖</span>
-        <div>
-          <span class="stat-num" data-count="5">0</span>
-          <p class="stat-label">IAs integradas</p>
-        </div>
-      </div>
-      <div class="stat-card reveal">
-        <span class="stat-icon">📥</span>
-        <div>
-          <span class="stat-num" data-count="8">0</span>
-          <p class="stat-label">Plataformas de descarga</p>
-        </div>
-      </div>
-    </div>
-  </section>
+            <div class="logo-text">
+                <h2>WAGURI</h2>
+                <span>BOT MANAGEMENT</span>
+            </div>
 
-  <!-- FEATURES -->
-  <section class="section" id="features">
-    <div class="section-inner">
-      <div class="reveal">
-        <span class="section-tag">✦ Funciones</span>
-        <h2 class="section-title">Todo lo que necesitas, en un solo bot</h2>
-        <p class="section-desc">Waguri Bot combina inteligencia artificial, descargas, entretenimiento y gestión de grupos en una sola experiencia.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feat-card reveal">
-          <span class="feat-icon">🤖</span>
-          <div>
-            <h3 class="feat-title">5 IAs integradas</h3>
-            <p class="feat-desc">Chatea con Claude, Gemini, GPT, Copilot y genera imágenes con Flux.</p>
-          </div>
         </div>
-        <div class="feat-card reveal">
-          <span class="feat-icon">📥</span>
-          <div>
-            <h3 class="feat-title">Descargador todo-en-uno</h3>
-            <p class="feat-desc">YouTube, Instagram, Facebook, TikTok, Pinterest y MediaFire.</p>
-          </div>
-        </div>
-        <div class="feat-card reveal">
-          <span class="feat-icon">⚔️</span>
-          <div>
-            <h3 class="feat-title">RPG completo</h3>
-            <p class="feat-desc">Caza, duelos, contratos, inventario, economía y ranking.</p>
-          </div>
-        </div>
-        <div class="feat-card reveal">
-          <span class="feat-icon">🎌</span>
-          <div>
-            <h3 class="feat-title">Reacciones anime</h3>
-            <p class="feat-desc">Abraza, besa, llora, baila con GIFs animados de tus series favoritas.</p>
-          </div>
-        </div>
-        <div class="feat-card reveal">
-          <span class="feat-icon">⚙️</span>
-          <div>
-            <h3 class="feat-title">Gestión de grupos</h3>
-            <p class="feat-desc">Admin, kick, antilink, tag — control total desde WhatsApp.</p>
-          </div>
-        </div>
-        <div class="feat-card reveal">
-          <span class="feat-icon">🎵</span>
-          <div>
-            <h3 class="feat-title">Música y letras</h3>
-            <p class="feat-desc">Busca la letra de cualquier canción y descarga audio al instante.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- COMMANDS -->
-  <section class="section section-dark" id="commands">
-    <div class="section-inner">
-      <div class="reveal">
-        <span class="section-tag">✦ Comandos</span>
-        <h2 class="section-title">+90 comandos a tu disposición</h2>
-        <p class="section-desc">Explora por categoría y descubre todo lo que Waguri Bot puede hacer por ti~</p>
-      </div>
-      <div class="cmd-tabs reveal" id="cmdTabs"></div>
-      <div class="cmd-list" id="cmdList"></div>
-    </div>
-  </section>
+        <div class="sidebar-divider"></div>
 
-  <!-- PREVIEW -->
-  <section class="section" id="preview">
-    <div class="section-inner mockup-section">
-      <div class="reveal">
-        <span class="section-tag">✦ Preview</span>
-        <h2 class="section-title">Así se ve Waguri Bot en acción</h2>
-        <p class="section-desc">Bonito, rápido y fácil de usar. Escribe un comando y deja que Waguri haga el resto~ 🌸</p>
-        <a class="btn-primary" href="https://wa.me/TUNUMERO" target="_blank" style="margin-top:1.8rem; display:inline-block;">🌸 Empezar ahora</a>
-      </div>
-      <div class="phone-wrap reveal">
-        <div class="phone">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <div class="chat-bubble sent">.menu</div>
-            <div class="chat-bubble">✿°• 𝗪𝗔𝗚𝗨𝗥𝗜 𝗕𝗢𝗧 •°✿
-💖 HERRAMIENTAS
-🌈 ping
-🌈 sticker
-💖 IA
-🌈 claude
-🌈 gemini
-💖 DESCARGAS
-🌈 play
-🌈 ig</div>
-            <div class="chat-bubble sent">.flux gato en el espacio</div>
-            <div class="chat-bubble">🎨 Generando imagen~
-✨ gato en el espacio
-Por favor espera 🌸</div>
-          </div>
+        <div class="menu-label">
+            PRINCIPAL
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">✿°• 𝗪𝗔𝗚𝗨𝗥𝗜 𝗕𝗢𝗧 •°✿</div>
-      <p class="footer-sub">Tu asistente de WhatsApp favorito~ 🌸</p>
-      <div class="footer-links">
-        <a href="https://github.com/rufinofelipe910/Waguri-web" target="_blank">GitHub</a>
-        <a href="https://wa.me/TUNUMERO" target="_blank">Usar bot</a>
-        <a href="https://whatsapp.com/channel/120363423258391692" target="_blank">Canal</a>
-      </div>
-      <p class="footer-copy">© 2026 Waguri Bot — creado con 🌸 por Rufino</p>
-    </div>
-  </footer>
+        <nav class="sidebar-menu">
 
-  <script src="js/slider.js"></script>
-  <script src="js/commands.js"></script>
-  <script src="js/main.js"></script>
+            <a href="index.html" class="menu-item active">
+                <span>▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="commands.html" class="menu-item">
+                <span>⌘</span>
+                <span>Comandos</span>
+            </a>
+
+            <a href="economy.html" class="menu-item">
+                <span>◈</span>
+                <span>Economía</span>
+            </a>
+
+            <a href="companies.html" class="menu-item">
+                <span>▤</span>
+                <span>Empresas</span>
+            </a>
+
+            <a href="users.html" class="menu-item">
+                <span>♙</span>
+                <span>Usuarios</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-label">
+            GESTIÓN
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="subbots.html" class="menu-item">
+                <span>◉</span>
+                <span>Subbots</span>
+            </a>
+
+            <a href="groups.html" class="menu-item">
+                <span>♧</span>
+                <span>Grupos</span>
+            </a>
+
+            <a href="moderation.html" class="menu-item">
+                <span>⚑</span>
+                <span>Moderación</span>
+            </a>
+
+            <a href="analytics.html" class="menu-item">
+                <span>▥</span>
+                <span>Estadísticas</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-label">
+            SISTEMA
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="settings.html" class="menu-item">
+                <span>⚙</span>
+                <span>Configuración</span>
+            </a>
+
+            <a href="documentation.html" class="menu-item">
+                <span>▧</span>
+                <span>Documentación</span>
+            </a>
+
+            <a href="support.html" class="menu-item">
+                <span>✉</span>
+                <span>Soporte</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-divider"></div>
+
+            <div class="profile">
+
+                <div class="profile-avatar">
+                    W
+                </div>
+
+                <div class="profile-info">
+                    <strong>Waguri Bot</strong>
+                    <span>Official Dashboard</span>
+                </div>
+
+                <span class="profile-menu">⋮</span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="breadcrumb">
+                    Waguri / <span>Dashboard</span>
+                </div>
+
+            </div>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                Sistema operativo
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-tag">
+
+                ✦ WAGURI MANAGEMENT SYSTEM
+
+            </div>
+
+            <h1>
+                Bienvenido al <span>centro de control</span> de Waguri.
+            </h1>
+
+            <p>
+                Administra el ecosistema de Waguri Bot desde un único lugar.
+                Controla usuarios, economía, empresas, subbots y mucho más
+                sin necesidad de gestionar todo desde WhatsApp.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="subbots.html" class="btn btn-primary">
+
+                    Gestionar subbots →
+
+                </a>
+
+                <a href="documentation.html" class="btn btn-secondary">
+
+                    Consultar documentación
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+            <!-- STATISTICS -->
+
+        <section class="section-heading">
+
+            <h2>Resumen general</h2>
+
+            <span style="color: var(--muted); font-size: 11px;">
+                Información del ecosistema
+            </span>
+
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">♙</div>
+
+                <h3>Usuarios registrados</h3>
+
+                <p>
+                    Total de usuarios registrados en la base de datos
+                    de Waguri.
+                </p>
+
+                <div style="font-size: 25px; font-weight: 800;">
+                    <span id="totalUsers">--</span>
+                </div>
+
+                <span style="color: var(--muted); font-size: 10px;">
+                    Usuarios totales
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">◈</div>
+
+                <h3>WaguriCoins en circulación</h3>
+
+                <p>
+                    Cantidad total de monedas existentes dentro
+                    del sistema económico.
+                </p>
+
+                <div style="font-size: 25px; font-weight: 800;">
+                    <span id="totalCoins">--</span>
+                </div>
+
+                <span style="color: var(--muted); font-size: 10px;">
+                    Economía global
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">◉</div>
+
+                <h3>Subbots conectados</h3>
+
+                <p>
+                    Instancias adicionales de Waguri funcionando
+                    dentro de la plataforma.
+                </p>
+
+                <div style="font-size: 25px; font-weight: 800;">
+                    <span id="totalSubbots">--</span>
+                </div>
+
+                <span style="color: var(--muted); font-size: 10px;">
+                    Conexiones activas
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">♧</div>
+
+                <h3>Grupos registrados</h3>
+
+                <p>
+                    Comunidades en las que Waguri está presente.
+                </p>
+
+                <div style="font-size: 25px; font-weight: 800;">
+                    <span id="totalGroups">--</span>
+                </div>
+
+                <span style="color: var(--muted); font-size: 10px;">
+                    Grupos registrados
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">▤</div>
+
+                <h3>Empresas creadas</h3>
+
+                <p>
+                    Negocios creados por los usuarios dentro
+                    del sistema empresarial.
+                </p>
+
+                <div style="font-size: 25px; font-weight: 800;">
+                    <span id="totalCompanies">--</span>
+                </div>
+
+                <span style="color: var(--muted); font-size: 10px;">
+                    Empresas registradas
+                </span>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">⚡</div>
+
+                <h3>Estado del sistema</h3>
+
+                <p>
+                    Estado general de los servicios principales
+                    de Waguri.
+                </p>
+
+                <div style="font-size: 19px; font-weight: 800; color: var(--green);">
+                    <span id="systemStatus">Verificando...</span>
+                </div>
+
+                <span style="color: var(--muted); font-size: 10px;">
+                    Estado del servicio
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACCESS -->
+
+        <section class="section-heading">
+
+            <h2>Accesos rápidos</h2>
+
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">♙</div>
+
+                <h3>Administrar usuarios</h3>
+
+                <p>
+                    Consulta usuarios, revisa sus perfiles
+                    y administra sus cuentas.
+                </p>
+
+                <a href="users.html" class="card-link">
+                    Abrir usuarios →
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">◈</div>
+
+                <h3>Economía</h3>
+
+                <p>
+                    Gestiona WaguriCoins, transacciones,
+                    recompensas y operaciones económicas.
+                </p>
+
+                <a href="economy.html" class="card-link">
+                    Abrir economía →
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">◉</div>
+
+                <h3>Centro de subbots</h3>
+
+                <p>
+                    Consulta las conexiones y administra
+                    las instancias secundarias.
+                </p>
+
+                <a href="subbots.html" class="card-link">
+                    Administrar subbots →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM GRID -->
+
+        <section class="bottom-grid">
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    Actividad reciente
+                </div>
+
+                <div id="recentActivity" class="empty-state">
+
+                    <div class="empty-icon">
+                        ◷
+                    </div>
+
+                    <p>
+                        Todavía no hay información de actividad disponible.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel ai-panel">
+
+                <div class="ai-icon">
+                    ✦
+                </div>
+
+                <h3>Waguri Intelligence</h3>
+
+                <p>
+                    Centro de información y supervisión del ecosistema.
+                    Próximamente podrás consultar diagnósticos,
+                    estadísticas y alertas inteligentes.
+                </p>
+
+                <a href="analytics.html" class="btn btn-primary">
+                    Ver estadísticas →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM INFORMATION -->
+
+        <section class="section-heading">
+
+            <h2>Información del sistema</h2>
+
+        </section>
+
+        <section class="panel">
+
+            <div style="display: flex; flex-direction: column; gap: 17px;">
+
+                <div style="display: flex; justify-content: space-between; gap: 10px;">
+
+                    <span style="color: var(--muted); font-size: 12px;">
+                        Plataforma
+                    </span>
+
+                    <strong style="font-size: 12px;">
+                        Waguri Bot
+                    </strong>
+
+                </div>
+
+                <div style="display: flex; justify-content: space-between; gap: 10px;">
+
+                    <span style="color: var(--muted); font-size: 12px;">
+                        Versión
+                    </span>
+
+                    <strong style="font-size: 12px;">
+                        1.0.0
+                    </strong>
+
+                </div>
+
+                <div style="display: flex; justify-content: space-between; gap: 10px;">
+
+                    <span style="color: var(--muted); font-size: 12px;">
+                        Base de datos
+                    </span>
+
+                    <strong style="font-size: 12px;" id="databaseStatus">
+                        Sin verificar
+                    </strong>
+
+                </div>
+
+                <div style="display: flex; justify-content: space-between; gap: 10px;">
+
+                    <span style="color: var(--muted); font-size: 12px;">
+                        Última actualización
+                    </span>
+
+                    <strong style="font-size: 12px;" id="lastUpdate">
+                        --
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>
+                © 2026 Waguri Bot. Todos los derechos reservados.
+            </span>
+
+            <span>
+                Desarrollado para el ecosistema Waguri.
+            </span>
+
+        </footer>
+
+    </main>
+
 </body>
+
 </html>
