@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vincular bot | Waguri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b0b12;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            padding: 25px 0;
+            border-bottom: 1px solid #22222e;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+
+        .back {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: #fff;
+        }
+
+        main {
+            padding: 75px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(167, 139, 250, 0.12);
+            color: #a78bfa;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .intro h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            color: #9999a8;
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .connect-card {
+            max-width: 600px;
+            margin: auto;
+            background: #151520;
+            border: 1px solid #292938;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .connect-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 16px;
+            background: rgba(167, 139, 250, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .connect-card h2 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .connect-card > p {
+            color: #9999a8;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #20202d;
+            border: 1px solid #303044;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: #f0ad4e;
+            border-radius: 50%;
+        }
+
+        .status span {
+            color: #c5c5d0;
+            font-size: 13px;
+        }
+
+        .connect-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #8b5cf6;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+
+        .connect-button:hover {
+            background: #7c3aed;
+        }
+
+        .notice {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(167, 139, 250, 0.07);
+            border: 1px solid rgba(167, 139, 250, 0.18);
+            border-radius: 10px;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #22222e;
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .intro h1 {
+                font-size: 32px;
+            }
+
+            .connect-card {
+                padding: 25px;
+            }
+
+            main {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="../index.html" class="logo">WAGURI</a>
+            <a href="../index.html" class="back">← Volver al inicio</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <section class="intro">
+                <span class="badge">SISTEMA DE SUBBOTS</span>
+
+                <h1>Vincula tu bot</h1>
+
+                <p>
+                    Conecta tu propia cuenta de WhatsApp al ecosistema
+                    Waguri y gestiona tu subbot desde nuestra plataforma.
+                </p>
+            </section>
+
+            <section class="connect-card">
+
+                <div class="connect-icon">🤖</div>
+
+                <h2>Conectar con WhatsApp</h2>
+
+                <p>
+                    El sistema de vinculación permitirá conectar una cuenta
+                    de WhatsApp mediante el proceso de autenticación
+                    correspondiente.
+                </p>
+
+                <div class="status">
+                    <div class="status-dot"></div>
+                    <span>Servicio de vinculación pendiente de activación</span>
+                </div>
+
+                <button class="connect-button" disabled>
+                    Vinculación próximamente
+                </button>
+
+                <div class="notice">
+                    <strong>Información:</strong> La conexión todavía no está
+                    disponible. Esta función se activará cuando el sistema
+                    de vinculación esté conectado con el servidor de Waguri.
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        © 2026 Waguri Bot. Todos los derechos reservados.
+    </footer>
+
+</body>
+</html>
