@@ -1,16 +1,28 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<meta charset="utf-8"><title>Waguri Bot</title>
+<meta charset="utf-8"><title>Inicio · Waguri Bot</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="css/style.css">
 </head><body>
 <main>
-  <section class="hero">
-    <span class="pill">🌸 Bot de WhatsApp</span>
-    <h1>Conoce a <span>Waguri Bot</span></h1>
-    <p class="mut" style="max-width:580px">Economía, descargas, IA, stickers y más para tus grupos. Entérate de las novedades, participa en los eventos y únete al equipo.</p>
-    <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="vincular.html">Vincular el bot</a><a class="btn o" href="eventos.html">Ver eventos</a></p>
-  </section>
+  <div class="welcome-card">
+    <div class="welcome-avatar">🌸</div>
+    <div class="welcome-text">
+      <h2>¡Bienvenido a Waguri Bot!</h2>
+      <p>Economía, descargas, inteligencia artificial, stickers y más para tus grupos. Entérate de las novedades, participa en los eventos y únete al equipo.</p>
+      <span class="welcome-plan"><i class="fa-solid fa-crown"></i> Bot de WhatsApp</span>
+    </div>
+    <div class="welcome-cta"><a class="btn" href="vincular.html">Vincular el bot</a><a class="btn o" href="eventos.html">Ver eventos</a></div>
+  </div>
+
+  <div class="status-banner idle" id="sb_"><span class="status-dot"></span><span id="sbt">Buscando eventos en curso…</span></div>
+
+  <div class="dash-stats">
+    <div class="dash-stat-card"><div class="dash-stat-icon" style="background:rgba(240,180,41,.12);color:var(--g)"><i class="fa-solid fa-calendar-days"></i></div><div><div class="dash-stat-val" id="s1">–</div><div class="dash-stat-lbl">Eventos</div></div></div>
+    <div class="dash-stat-card"><div class="dash-stat-icon" style="background:rgba(0,230,118,.12);color:var(--ok)"><i class="fa-solid fa-circle-play"></i></div><div><div class="dash-stat-val" id="s2">–</div><div class="dash-stat-lbl">En curso</div></div></div>
+    <div class="dash-stat-card"><div class="dash-stat-icon" style="background:rgba(0,180,255,.12);color:var(--c)"><i class="fa-solid fa-newspaper"></i></div><div><div class="dash-stat-val" id="s3">–</div><div class="dash-stat-lbl">Novedades</div></div></div>
+    <div class="dash-stat-card"><div class="dash-stat-icon" style="background:rgba(167,139,250,.12);color:#a78bfa"><i class="fa-solid fa-users"></i></div><div><div class="dash-stat-val" id="s4">–</div><div class="dash-stat-lbl">Equipo</div></div></div>
+  </div>
 
   <h2>Eventos <a href="eventos.html">Ver todos →</a></h2>
   <div class="grid" id="ev"><div class="card mut">Cargando eventos…</div></div>
@@ -18,45 +30,75 @@
   <h2>Novedades <a href="novedades.html">Ver todas →</a></h2>
   <div class="grid" id="nv"><div class="card mut">Cargando novedades…</div></div>
 
+  <h2>Acerca de Waguri Bot</h2>
+  <div class="about-section">
+    <div class="about-header"><div class="about-logo">🌸</div><div><div class="about-title">Waguri <span class="gt">Bot</span></div><div class="mut" style="font-size:.78rem">Creado por Rey Rufino</div></div></div>
+    <p class="about-desc">Un bot de WhatsApp hecho para grupos y comunidades, con comandos para divertirte, descargar, crear y administrar.</p>
+    <div class="about-features">
+      <div class="about-feature"><i class="fa-solid fa-coins" style="color:var(--g)"></i><div><strong>Economía</strong><span>Trabaja y gana WaguriCoins</span></div></div>
+      <div class="about-feature"><i class="fa-solid fa-download" style="color:var(--c)"></i><div><strong>Descargas</strong><span>YouTube, TikTok, SoundCloud…</span></div></div>
+      <div class="about-feature"><i class="fa-solid fa-robot" style="color:var(--ok)"></i><div><strong>Inteligencia artificial</strong><span>ChatGPT, Gemini, DeepSeek</span></div></div>
+      <div class="about-feature"><i class="fa-solid fa-note-sticky" style="color:#a78bfa"></i><div><strong>Stickers</strong><span>Crea y personaliza los tuyos</span></div></div>
+      <div class="about-feature"><i class="fa-solid fa-user-shield" style="color:var(--g)"></i><div><strong>Grupos</strong><span>Herramientas para administrar</span></div></div>
+      <div class="about-feature"><i class="fa-solid fa-heart" style="color:#f472b6"></i><div><strong>Anime</strong><span>Reacciones para la conversación</span></div></div>
+    </div>
+  </div>
+
   <h2>Vincula tu bot en 3 pasos</h2>
   <div class="sp">
     <div class="card"><ol class="steps">
       <li><div>Escribe <code>.code</code> al bot para pedir tu código de vinculación.</div></li>
       <li><div>En WhatsApp abre <b style="display:inline">Dispositivos vinculados</b> y elige <b style="display:inline">Vincular con número de teléfono</b>.</div></li>
       <li><div>Introduce el código y listo, tu subbot queda conectado.</div></li>
-    </ol><p style="margin-top:16px"><a class="btn o" href="vincular.html">Guía completa</a></p></div>
-    <a class="card" href="ia.html"><span style="font-size:28px">🤖</span><b>Waguri IA</b><span class="mut">Pregúntale lo que quieras sobre el bot y sus comandos. Te responde al instante.</span></a>
+    </ol><p style="margin-top:18px"><a class="btn o" href="vincular.html">Guía completa</a></p></div>
+    <a class="card" href="ia.html"><div class="fi"><i class="fa-solid fa-robot"></i></div><b>Waguri IA</b><span class="mut">Pregúntale lo que quieras sobre el bot y sus comandos. Te responde al instante.</span><p style="margin-top:14px"><span class="btn sm">Hablar con Waguri →</span></p></a>
   </div>
 
   <h2>Equipo <a href="equipo.html">Conocer más →</a></h2>
-  <div class="grid">
-    <div class="card"><div class="av">👑</div><b>Rey Rufino</b><span class="mut">Fundador y creador</span></div>
-    <div class="card"><div class="av">A</div><b>Ander</b><span class="mut">Colaborador · Perú</span></div>
-    <div class="card"><div class="av">D</div><b>Duarte</b><span class="mut">Colaborador · Colombia</span></div>
-  </div>
+  <div class="grid" id="eqi"></div>
 
   <h2>Enlaces</h2>
   <div class="grid">
-    <a class="card" id="l1" target="_blank" rel="noopener">📢<b>Canal de WhatsApp</b><span class="mut">Avisos y novedades al instante.</span></a>
-    <a class="card" id="l2" target="_blank" rel="noopener">💻<b>GitHub</b><span class="mut">El código de los proyectos.</span></a>
-    <a class="card" id="l3" target="_blank" rel="noopener">⭐<b>Star API</b><span class="mut">La API y el panel del bot.</span></a>
+    <a class="card" id="l1" target="_blank" rel="noopener"><div class="fi"><i class="fa-brands fa-whatsapp"></i></div><b>Canal de WhatsApp</b><span class="mut">Avisos y novedades al instante.</span></a>
+    <a class="card" id="l2" target="_blank" rel="noopener"><div class="fi"><i class="fa-brands fa-github"></i></div><b>GitHub</b><span class="mut">El código de los proyectos.</span></a>
+    <a class="card" id="l3" target="_blank" rel="noopener"><div class="fi"><i class="fa-solid fa-star"></i></div><b>Star API</b><span class="mut">La API y el panel del bot.</span></a>
   </div>
   <footer>© 2026 Waguri Bot · Creado por <b>Rey Rufino</b> 👑</footer>
 </main>
 <script src="js/config.js"></script><script src="js/shell.js"></script>
 <script>
 l1.href = CFG.LINKS.canal; l2.href = CFG.LINKS.github; l3.href = CFG.LINKS.panel;
+s4.textContent = CFG.TEAM.length;
 const vacio = t => `<div class="card mut">${t}</div>`;
 
-sb("eventos?select=id,titulo,tipo,inicio,fin&order=inicio.desc&limit=3").then(l => {
-  ev.innerHTML = l.length ? l.map(e => { const [c, t] = estado(e);
-    return `<a class="card" href="eventos.html#${esc(e.id)}"><span class="st ${c}"><i></i>${t}</span><b>${esc(e.titulo)}</b><span class="mut">${fecha(e.inicio)} → ${fecha(e.fin)}</span></a>`;
-  }).join("") : vacio("Aún no hay eventos. ¡Pronto habrá novedades!");
-}).catch(() => ev.innerHTML = vacio("No se pudieron cargar los eventos."));
+// Equipo con foto (y respaldo si la imagen no carga)
+const avatar = p => {
+  const ini = esc(p.av || p.nombre[0]);
+  return p.foto
+    ? `<div class="av"><img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" referrerpolicy="no-referrer" data-f="${ini}" onerror="this.replaceWith(document.createTextNode(this.dataset.f))"></div>`
+    : `<div class="av">${ini}</div>`;
+};
+eqi.innerHTML = CFG.TEAM.map(p =>
+  `<div class="card h">${avatar(p)}<b>${esc(p.nombre)}</b><span class="mut">${esc(p.rol)}${p.pais ? " · " + esc(p.pais.replace(/^\S+\s/, "")) : ""}</span></div>`
+).join("");
 
-sb("novedades?select=id,titulo,contenido,created_at&order=created_at.desc&limit=3").then(l => {
-  nv.innerHTML = l.length ? l.map(n =>
-    `<a class="card" href="novedades.html#${esc(n.id)}"><span class="mut" style="font-size:12px">${fecha(n.created_at)}</span><b>${esc(n.titulo)}</b><span class="mut">${esc(n.contenido).slice(0, 110)}${n.contenido.length > 110 ? "…" : ""}</span></a>`
+sb("eventos?select=id,titulo,tipo,inicio,fin&order=inicio.desc").then(l => {
+  const vivos = l.filter(e => estado(e)[0] === "live");
+  s1.textContent = l.length; s2.textContent = vivos.length;
+  if (vivos.length) {
+    sb_.className = "status-banner";
+    sbt.textContent = "Evento en curso: " + vivos[0].titulo;
+    sbt.insertAdjacentHTML("afterend", `<a href="eventos.html#${esc(vivos[0].id)}">Participar →</a>`);
+  } else sbt.textContent = "No hay eventos en curso ahora mismo. Revisa los próximos en Eventos.";
+  ev.innerHTML = l.length ? l.slice(0, 3).map(e => { const [c, t] = estado(e);
+    return `<a class="card" href="eventos.html#${esc(e.id)}"><span class="st ${c}"><i></i>${t}</span><b>${esc(e.titulo)}</b><span class="mut" style="font-size:.85rem">${fecha(e.inicio)} → ${fecha(e.fin)}</span></a>`;
+  }).join("") : vacio("Aún no hay eventos. ¡Pronto habrá novedades!");
+}).catch(() => { sbt.textContent = "No se pudieron cargar los eventos."; ev.innerHTML = vacio("No se pudieron cargar los eventos."); });
+
+sb("novedades?select=id,titulo,contenido,created_at&order=created_at.desc").then(l => {
+  s3.textContent = l.length;
+  nv.innerHTML = l.length ? l.slice(0, 3).map(n =>
+    `<a class="card" href="novedades.html#${esc(n.id)}"><span class="mut" style="font-size:12px">${fecha(n.created_at)}</span><b>${esc(n.titulo)}</b><span class="mut" style="font-size:.88rem">${esc(n.contenido).slice(0, 110)}${n.contenido.length > 110 ? "…" : ""}</span></a>`
   ).join("") : vacio("Todavía no hay novedades.");
 }).catch(() => nv.innerHTML = vacio("No se pudieron cargar las novedades."));
 </script></body></html>
