@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><title>Eventos · Waguri Bot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<main>
+  <section class="hero">
+    <span class="pill">📅 Eventos</span>
+    <h1>Eventos de la <span>comunidad</span></h1>
+    <p class="mut">Participa en los eventos activos y entérate de los próximos.</p>
+  </section>
+  <div id="lista" style="display:grid;gap:14px"><div class="card mut">Cargando eventos…</div></div>
+  <footer>© 2026 Waguri Bot · Creado por <b>Rey Rufino</b> 👑</footer>
+</main>
+<script src="js/config.js"></script><script src="js/shell.js"></script>
+<script>
+const NOMBRE_TIPO = { reclutamiento: "Reclutamiento de administradores", asistencia: "Evento con asistencia" };
+const hechos = JSON.parse(localStorage.getItem("wg_participaciones") || "[]");
+let eventos = [];
+
+const chip = e => { const [c, t] = estado(e); return `<span class="st ${c}" id="s-${esc(e.id)}"><i></i>${t}</span>`; };
+
+function formulario(e) {
+  const [c] = estado(e);
+  if (c === "end") return `<p class="mut">Este evento ya finalizó. Gracias por participar. 💜</p>`;
+  if (hechos.includes(e.id)) return `<p class="ok">✅ Ya participaste en este evento.</p>`;
+  const hp = `<input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">`;
+  if (e.tipo === "reclutamiento") {
+    return `<form data-id="${esc(e.id)}" data-t="reclutamiento" autocomplete="off">
+      <label>Tu nombre</label><input name="nombre" required minlength="2" maxlength="60">
+      <label>Tu correo electrónico (ahí recibirás la respuesta)</label><input name="correo" type="email" required maxlength="120">
+      <label>Tipo de administrador</label>
+      <select name="rol">${CFG.ROLES.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join("")}</select>
+      ${hp}<p style="margin-top:16px"><button class="btn">Enviar postulación</button></p><div class="msg"></div></form>`;
+  }
+  return `<form data-id="${esc(e.id)}" data-t="asistencia" autocomplete="off">
+    <label>Tu nombre</label><input name="nombre" required minlength="2" maxlength="60">${hp}
+    <div class="rs"><button class="btn" value="si">✅ Sí</button><button class="btn o" value="tal_vez">🤔 Tal vez</button><button class="btn o" value="no">❌ No</button></div>
+    <div class="msg"></div></form>`;
+}
+
+function tarjeta(e) {
+  return `<article class="card" id="${esc(e.id)}"><div class="evb">
+    <div>${chip(e)} <span class="tipo">· ${NOMBRE_TIPO[e.tipo] || ""}</span>
+      <h2 style="margin:10px 0 6px">${esc(e.titulo)}</h2>
+      <p class="mut" style="font-size:13px">${fecha(e.inicio)} → ${fecha(e.fin)}</p>
+      <p style="margin-top:10px">${esc(e.descripcion || "")}</p>
+      ${e.tipo === "asistencia" ? `<p class="mut" id="c-${esc(e.id)}" style="margin-top:10px"></p>` : ""}
+    </div>
+    <div id="f-${esc(e.id)}">${formulario(e)}</div>
+  </div></article>`;
+}
+
+async function conteo(id) {
+  try {
+    const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/rpc/conteo_respuestas", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY },
+      body: JSON.stringify({ evento: id })
+    });
+    const d = await r.json(), n = k => (d.find(x => x.valor === k) || {}).total || 0;
+    document.getElementById("c-" + id).textContent = `✅ ${n("si")} · 🤔 ${n("tal_vez")} · ❌ ${n("no")}`;
+  } catch {}
+}
+
+sb("eventos?select=*&order=inicio.desc").then(l => {
+  eventos = l;
+  lista.innerHTML = l.length ? l.map(tarjeta).join("") : `<div class="card mut">Aún no hay eventos. ¡Vuelve pronto!</div>`;
+  l.filter(e => e.tipo === "asistencia").forEach(e => conteo(e.id));
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}).catch(() => lista.innerHTML = `<div class="card mut">No se pudieron cargar los eventos.</div>`);
+
+// Mantiene el estado (en curso / finalizado) al día sin recargar
+setInterval(() => eventos.forEach(e => {
+  const el = document.getElementById("s-" + e.id), [c, t] = estado(e);
+  if (el) { el.className = "st " + c; el.innerHTML = `<i></i>${t}`; }
+}), 30000);
+
+lista.onsubmit = async ev => {
+  ev.preventDefault();
+  const f = ev.target, id = f.dataset.id, msg = f.querySelector(".msg");
+  if (f.web.value) return; // trampa anti-bots
+  const d = { evento_id: id, nombre: f.nombre.value.trim() };
+  if (f.dataset.t === "reclutamiento") { d.correo = f.correo.value.trim(); d.rol = f.rol.value; }
+  else d.respuesta = ev.submitter.value;
+  msg.className = "msg mut"; msg.textContent = "Enviando…";
+  try {
+    const r = await fetch(CFG.SUPABASE_URL + "/rest/v1/respuestas", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_ANON_KEY, Authorization: "Bearer " + CFG.SUPABASE_ANON_KEY, Prefer: "return=minimal" },
+      body: JSON.stringify(d)
+    });
+    if (r.status === 409) { msg.className = "msg er"; return msg.textContent = "Ese correo ya se postuló a este evento."; }
+    if (!r.ok) throw 0;
+    hechos.push(id); localStorage.setItem("wg_participaciones", JSON.stringify(hechos));
+    document.getElementById("f-" + id).innerHTML = `<p class="ok">✅ ¡Listo! ${f.dataset.t === "reclutamiento" ? "Recibimos tu postulación, te escribiremos a tu correo." : "Tu respuesta fue registrada."}</p>`;
+    if (f.dataset.t === "asistencia") conteo(id);
+  } catch { msg.className = "msg er"; msg.textContent = "No se pudo enviar. Inténtalo de nuevo."; }
+};
+</script></body></html>
