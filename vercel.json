@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/waguri.js": { "maxDuration": 60 }
+  }
+}
