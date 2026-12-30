@@ -1,5 +1,7 @@
 // ⚙️ Configuración — edita solo este archivo
 window.CFG = {
+  // Número del bot, con código de país y sin "+" (ej: "240222000000"). Si lo dejas vacío, no sale el botón de WhatsApp.
+  BOT_NUMBER: "",
   SUPABASE_URL: "https://vtegmoqcfhcddqjzqqmm.supabase.co",
   SUPABASE_ANON_KEY: "TU_ANON_KEY",
   LINKS: {
