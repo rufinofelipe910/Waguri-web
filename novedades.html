@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><title>Novedades · Waguri Bot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<main>
+  <section class="hero">
+    <span class="pill">📰 Novedades</span>
+    <h1>Lo último de <span>Waguri Bot</span></h1>
+    <p class="mut">Actualizaciones, cambios y anuncios del equipo.</p>
+  </section>
+  <div id="lista" style="display:grid;gap:14px"><div class="card mut">Cargando novedades…</div></div>
+  <footer>© 2026 Waguri Bot · Creado por <b>Rey Rufino</b> 👑</footer>
+</main>
+<script src="js/config.js"></script><script src="js/shell.js"></script>
+<script>
+sb("novedades?select=id,titulo,contenido,created_at&order=created_at.desc").then(l => {
+  lista.innerHTML = l.length ? l.map(n =>
+    `<article class="card" id="${esc(n.id)}">
+      <span class="mut" style="font-size:12px">${fecha(n.created_at)}</span>
+      <h2 style="margin:6px 0 8px">${esc(n.titulo)}</h2>
+      <p style="white-space:pre-wrap">${esc(n.contenido)}</p>
+    </article>`).join("") : `<div class="card mut">Todavía no hay novedades.</div>`;
+
+  // Si vienes desde el inicio, resalta y baja hasta la novedad elegida
+  const el = location.hash && document.getElementById(location.hash.slice(1));
+  if (el) { el.style.borderColor = "#8b5cf6"; el.scrollIntoView(); }
+}).catch(() => lista.innerHTML = `<div class="card mut">No se pudieron cargar las novedades.</div>`);
+</script></body></html>
