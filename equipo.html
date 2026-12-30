@@ -5,11 +5,14 @@
 <link rel="stylesheet" href="css/style.css">
 </head><body>
 <main>
-  <section class="hero">
-    <span class="pill">👥 Equipo</span>
-    <h1>Las personas detrás de <span>Waguri Bot</span></h1>
-    <p class="mut">Quienes crean, mantienen y mejoran el bot.</p>
-  </section>
+  <div class="welcome-card">
+    <div class="welcome-avatar"><i class="fa-solid fa-users"></i></div>
+    <div class="welcome-text">
+      <h2>Las personas detrás de Waguri Bot</h2>
+      <p>Quienes crean, mantienen y mejoran el bot.</p>
+      <span class="welcome-plan"><i class="fa-solid fa-heart"></i> Hecho con cariño</span>
+    </div>
+  </div>
   <div class="grid" id="eq"></div>
   <h2>¿Quieres unirte?</h2>
   <div class="card" style="display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">
@@ -20,13 +23,21 @@
 </main>
 <script src="js/config.js"></script><script src="js/shell.js"></script>
 <script>
+// Foto con respaldo: si la imagen no carga, se muestra la letra o emoji
+const avatar = p => {
+  const ini = esc(p.av || p.nombre[0]);
+  return p.foto
+    ? `<div class="av"><img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" referrerpolicy="no-referrer" data-f="${ini}" onerror="this.replaceWith(document.createTextNode(this.dataset.f))"></div>`
+    : `<div class="av">${ini}</div>`;
+};
+
 eq.innerHTML = CFG.TEAM.map(p => `
   <article class="card pf">
-    <div class="av">${esc(p.av || p.nombre[0])}</div>
+    ${avatar(p)}
     <b>${esc(p.nombre)}</b>
     <span class="rol">${esc(p.rol)}</span>
     ${p.pais ? `<div class="mut" style="font-size:13px;margin-bottom:8px">${esc(p.pais)}</div>` : ""}
     <p class="mut">${esc(p.bio || "")}</p>
-    ${p.links?.length ? `<div class="lk">${p.links.map(l => `<a class="btn o sm" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}
+    ${p.links?.length ? `<div class="lk">${p.links.map(l => `<a class="btn o sm" href="${esc(l.u)}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> ${esc(l.t)}</a>`).join("")}</div>` : ""}
   </article>`).join("");
 </script></body></html>
