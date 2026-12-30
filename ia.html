@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><title>Waguri IA · Waguri Bot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<main>
+  <section class="hero" style="padding-bottom:0">
+    <span class="pill">🤖 Inteligencia artificial</span>
+    <h1>Habla con <span>Waguri IA</span></h1>
+    <p class="mut">Pregúntale sobre el bot, sus comandos o cómo vincularlo.</p>
+  </section>
+
+  <div class="card chat" style="margin-top:18px">
+    <div class="msgs" id="msgs"></div>
+    <div class="sug" id="sug">
+      <button>¿Qué comandos tienes?</button>
+      <button>¿Cómo vinculo mi bot?</button>
+      <button>¿Cómo funciona la economía?</button>
+      <button>¿Quién te creó?</button>
+    </div>
+    <form class="bar" id="f" autocomplete="off">
+      <input id="txt" maxlength="500" placeholder="Escribe tu mensaje…" required>
+      <button class="btn">Enviar</button>
+      <button type="button" class="btn o" id="nuevo" title="Nueva conversación">🗑️</button>
+    </form>
+  </div>
+</main>
+<script src="js/config.js"></script><script src="js/shell.js"></script>
+<script>
+const KEY = "wg_chat";
+let hist = JSON.parse(sessionStorage.getItem(KEY) || "[]"), busy = false;
+
+// Escapa el texto y convierte *negritas* / **negritas** a <b>
+const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<b>$1</b>");
+
+function add(rol, texto) {
+  const d = document.createElement("div");
+  d.className = "m " + (rol === "user" ? "u" : "b");
+  d.innerHTML = fmt(texto);
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+  return d;
+}
+
+// Conversación guardada o saludo inicial
+if (hist.length) { sug.hidden = true; hist.forEach(h => add(h.rol, h.texto)); }
+else add("bot", "¡Hola! Soy Waguri 🌸 Puedo ayudarte con mis comandos, la economía, las descargas o a vincular tu propio bot. ¿Qué necesitas?");
+
+async function enviar(texto) {
+  texto = texto.trim().slice(0, 500);
+  if (!texto || busy) return;
+  busy = true; sug.hidden = true; txt.value = "";
+  add("user", texto);
+  const w = add("bot", "Escribiendo…"); w.classList.add("typ");
+  try {
+    const r = await fetch("/api/waguri", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mensaje: texto, historial: hist.slice(-6) })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "Error al responder.");
+    w.classList.remove("typ"); w.innerHTML = fmt(d.respuesta);
+    hist.push({ rol: "user", texto }, { rol: "bot", texto: d.respuesta });
+    hist = hist.slice(-20); sessionStorage.setItem(KEY, JSON.stringify(hist));
+  } catch (e) {
+    w.classList.remove("typ"); w.style.borderColor = "#f87171";
+    w.textContent = "⚠️ " + (e.message || "No pude responder.") + " Inténtalo de nuevo.";
+  }
+  busy = false; msgs.scrollTop = msgs.scrollHeight; txt.focus();
+}
+
+f.onsubmit = e => { e.preventDefault(); enviar(txt.value); };
+sug.onclick = e => { if (e.target.tagName === "BUTTON") enviar(e.target.textContent); };
+nuevo.onclick = () => { sessionStorage.removeItem(KEY); location.reload(); };
+</script></body></html>
