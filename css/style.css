@@ -39,3 +39,12 @@ a.card:hover{border-color:#8b5cf688}
 code{background:#0b0e1c;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:#c4b5fd}
 footer{margin:50px 0 10px;color:var(--mut);font-size:13px}
 @media(max-width:860px){.side{transform:translateX(-100%)}.side.open{transform:none}.top{display:flex}main{margin:0}.sp{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;background:#0b0e1c;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px 12px;font:inherit}
+input:focus,select:focus{outline:2px solid #8b5cf6aa;border-color:transparent}
+.hp{position:absolute;left:-9999px}
+.ok{color:var(--ok)}.er{color:#f87171}
+.tipo{font-size:12px;color:#c4b5fd}
+.rs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.rs button{flex:1}
+.evb{display:grid;gap:18px;grid-template-columns:1.1fr 1fr}
+@media(max-width:860px){.evb{grid-template-columns:1fr}}
