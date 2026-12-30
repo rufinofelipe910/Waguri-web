@@ -3,7 +3,7 @@ window.CFG = {
   // Número del bot, con código de país y sin "+" (ej: "240222000000"). Si lo dejas vacío, no sale el botón de WhatsApp.
   BOT_NUMBER: "",
   SUPABASE_URL: "https://vtegmoqcfhcddqjzqqmm.supabase.co",
-  SUPABASE_ANON_KEY: "TU_ANON_KEY",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ0ZWdtb3FjZmhjZGRxanpxcW1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NDk5ODQsImV4cCI6MjExNDIyNTk4NH0.8B_ik6e6fkVzolC9Tr4Oxwzx7EHC9BJaV0RfY1KiSiA",
   LINKS: {
   // Tipos de administrador del reclutamiento (agrega los que quieras)
   ROLES: [
